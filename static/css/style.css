@@ -9,9 +9,9 @@
    Open Sans is loaded from Google Fonts in base.html. */
 :root{
   /* official palette */
-  --navy-900:#2A2A2A;      /* a step above pitch black */
-  --navy-800:#2A2A2A;
-  --navy-700:#2A2A2A;
+  --navy-900:#212721;      /* Black, PMS Black 3 C — HEX #212721 */
+  --navy-800:#212721;
+  --navy-700:#212721;
   --ink:#212721;
   --ink-70:#63666A;        /* Cool Gray 10 — HEX #63666A */
   --ink-52:#63666A;
@@ -45,6 +45,7 @@
 
   --shell:min(1200px,calc(100vw - 48px));
   --header-h:72px;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.65' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -87,22 +88,34 @@ p:last-child{margin-bottom:0}
   width:var(--shell);height:var(--header-h);
   display:flex;align-items:center;gap:20px;
   padding:0 10px 0 18px;border-radius:999px;position:relative;isolation:isolate;
-  background:#2A2A2A;
-  border:1px solid #2A2A2A;
+  background-color:#161816;
+  background-image:radial-gradient(circle 64px at center, rgba(206,208,206,.18), transparent 72%);
+  background-repeat:no-repeat;
+  background-size:240% 100%;
+  border:1px solid rgba(255,255,255,.10);
   box-shadow:none;
-  transition:background .55s var(--ease-out),border-color .55s var(--ease-out),
-             box-shadow .55s var(--ease-out),color .55s var(--ease-out);
+  animation:metal-drift 9s cubic-bezier(.45,0,.55,1) infinite alternate;
+  transition:border-color .55s var(--ease-out),box-shadow .55s var(--ease-out),color .55s var(--ease-out);
 }
-.glass-bar::before{content:none}
+.glass-bar::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+  opacity:.7;mix-blend-mode:soft-light;
+  background-image:var(--grain);
+  background-size:80px 80px;
+  animation:grain-glide 3.4s linear infinite;
+}
 
 /* light mode - once the page scrolls off the navy sky */
 /* the bar can straddle asphalt and paper mid-curve, so light mode stays
    opaque enough for dark text to hold up over either half */
 body.nav-light .glass-bar{
   background:#FFFFFF;
+  background-image:none;
+  animation:none;
   border-color:#D9D9D6;
   box-shadow:none;
 }
+body.nav-light .glass-bar::before{content:none}
 
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
 .brand img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))}
@@ -430,7 +443,7 @@ body.hero-ready .scroll-hint{opacity:1}
    ========================================================================== */
 .section{padding:clamp(72px,10vw,128px) 0;position:relative}
 .section--paper{background:var(--paper);border-block:1px solid var(--hairline-2)}
-.section--ink{background:#2A2A2A;color:#fff}
+.section--ink{background:#212721;color:#fff}
 .section--ink .eyebrow{color:rgba(255,255,255,.42)}
 .section--ink p{color:rgba(255,255,255,.66)}
 
@@ -454,6 +467,60 @@ body.hero-ready .scroll-hint{opacity:1}
 .card.has-figure > :not(.card-figure){margin-inline:26px}
 .card.has-figure > .card-num{margin-top:24px}
 .card.has-figure > *:last-child{margin-bottom:26px}
+/* the three pillars: a tall photo so each card reads as a column */
+/* three columns that read as pillars: beam, capital, shaft, base */
+.pillars{
+  --stone:#212721;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,2.6vw,34px);align-items:stretch;
+  position:relative;padding-top:26px;
+}
+.pillars::before{
+  content:"";position:absolute;top:0;left:3%;right:3%;height:12px;border-radius:2px;
+  background:linear-gradient(#4a4c4a,#212721 42%,#101210);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
+}
+.pillars::after{
+  content:"";position:absolute;top:5px;left:7%;right:7%;height:2px;background:#FFC600;
+}
+.pillar{
+  display:flex;flex-direction:column;min-width:0;
+  text-decoration:none;color:inherit;padding-top:6px;
+}
+.pillar-cap,.pillar-base{display:block;background:var(--stone);margin-inline:-8px;position:relative}
+.pillar-cap{
+  height:36px;border-radius:2px 2px 0 0;
+  display:flex;align-items:center;justify-content:center;
+  color:#FFC600;font-family:var(--support);font-size:12px;font-weight:700;letter-spacing:.24em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 7px 0 #2e302e;
+}
+.pillar-shaft{
+  display:block;position:relative;aspect-ratio:3/4;overflow:hidden;
+  margin-inline:12px;background:#161816;
+}
+.pillar-shaft img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .9s var(--ease-out)}
+.pillar:hover .pillar-shaft img{transform:scale(1.05)}
+.pillar-shaft::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(16,18,16,.5),transparent 14%,transparent 86%,rgba(16,18,16,.5)),
+    repeating-linear-gradient(90deg,transparent 0 13%,rgba(255,255,255,.06) 13% 14%);
+}
+.pillar-base{
+  height:14px;margin-bottom:28px;border-radius:0 0 2px 2px;
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.14),0 8px 0 #2e302e,0 12px 0 #101210;
+}
+.pillar-kicker{
+  display:block;margin-bottom:8px;
+  font-family:var(--support);font-size:12px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:#FFC600;
+}
+.pillar h3{font-size:clamp(20px,1.6vw,24px);margin-bottom:8px}
+.pillar p{flex:1;font-size:15px;line-height:1.55;color:var(--ink)}
+.pillar .go{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;font-weight:700;color:var(--ink)}
+.pillar:hover .go .arw{transform:translateX(4px)}
+.pillar .go .arw{transition:transform .3s var(--ease-out)}
 
 /* generic card */
 .card{
@@ -533,7 +600,7 @@ body.hero-ready .scroll-hint{opacity:1}
 .cta-band{
   position:relative;overflow:hidden;
   border-radius:28px;padding:clamp(44px,6vw,76px);text-align:center;
-  color:#fff;background:#2A2A2A;
+  color:#fff;background:#212721;
 }
 .cta-band h2{font-size:clamp(26px,3.8vw,46px);letter-spacing:-.038em;margin-bottom:14px}
 .cta-band h2 em{font-style:normal;font-weight:600;color:var(--yellow)}
@@ -542,13 +609,23 @@ body.hero-ready .scroll-hint{opacity:1}
 
 /* ---- interior page hero (all non-home pages) ---- */
 .page-hero{
-  position:relative;background:#2A2A2A;color:#fff;overflow:hidden;
+  position:relative;isolation:isolate;color:#fff;overflow:hidden;
   padding:calc(var(--header-h) + clamp(76px,13vh,132px)) 0 clamp(56px,8vw,92px);
+  background-color:#161816;
+  background-image:radial-gradient(circle 180px at center, rgba(198,200,198,.16), transparent 70%);
+  background-repeat:no-repeat;
+  background-size:180% 160%;
+  animation:metal-drift 18s cubic-bezier(.45,0,.55,1) infinite alternate;
 }
-.page-hero::before{content:none}
+.page-hero::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  opacity:.8;mix-blend-mode:soft-light;
+  background-image:var(--grain);background-size:80px 80px;
+  animation:grain-glide 4.8s linear infinite;
+}
 .page-hero::after{ /* the yellow curb line, echoing the road */
-  content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--yellow-line)}
-.page-hero > .shell{position:relative}
+  content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--yellow-line);z-index:2}
+.page-hero > .shell{position:relative;z-index:1}
 .page-hero .eyebrow{color:rgba(255,255,255,.5)}
 .page-hero h1{font-size:clamp(34px,5.6vw,66px);letter-spacing:-.042em;line-height:1;max-width:16ch}
 .page-hero h1 em{font-style:normal;font-weight:700;color:#FFC600}
@@ -630,7 +707,7 @@ body.hero-ready .scroll-hint{opacity:1}
   border:1px solid var(--hairline);border-radius:24px;overflow:hidden;
   background:var(--white);
 }
-.press-shot{position:relative;aspect-ratio:2/1;background:#2A2A2A;overflow:hidden;
+.press-shot{position:relative;aspect-ratio:2/1;background:#212721;overflow:hidden;
   border-bottom:1px solid var(--hairline)}
 .press-shot img{width:100%;height:100%;object-fit:cover;object-position:left top;
   position:relative;z-index:1}
@@ -771,11 +848,12 @@ body.hero-ready .scroll-hint{opacity:1}
 .rv-stagger.in > *:nth-child(4){transition-delay:240ms}
 .rv-stagger.in > *:nth-child(5){transition-delay:320ms}
 .rv-stagger.in > *:nth-child(6){transition-delay:400ms}
+.rv-stagger.in > a.pillar:hover{transform:translateY(-8px);transition-delay:0ms}
 
 /* ============================================================================
    FOOTER
    ========================================================================== */
-.site-footer{background:#2A2A2A;color:#fff;padding:clamp(56px,8vw,84px) 0 30px}
+.site-footer{background:#212721;color:#fff;padding:clamp(56px,8vw,84px) 0 30px}
 .foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding-bottom:44px;
   border-bottom:1px solid rgba(255,255,255,.10)}
 .foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
@@ -813,7 +891,8 @@ body.hero-ready .scroll-hint{opacity:1}
   .glass-bar > .btn{display:none}          /* the sheet carries the CTA on mobile */
   .glass-bar{padding-right:8px}
   .brand span{font-size:14px}
-  .grid-3,.grid-2{grid-template-columns:1fr}
+  .grid-3,.grid-2,.pillars{grid-template-columns:1fr}
+  .pillar-shaft{aspect-ratio:16/10}
   .split{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr;border-top:0}
   .stat{border-right:0;border-top:1px solid var(--hairline)}
@@ -824,7 +903,7 @@ body.hero-ready .scroll-hint{opacity:1}
   /* mobile sheet nav */
   .mobile-nav{
     display:flex;
-    position:fixed;inset:0;z-index:110;background:#2A2A2A;
+    position:fixed;inset:0;z-index:110;background:#212721;
     backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);
     display:flex;flex-direction:column;justify-content:center;padding:0 32px;gap:4px;
     opacity:0;visibility:hidden;transition:opacity .4s var(--ease-out),visibility .4s;
@@ -973,6 +1052,14 @@ body.road-static .road-fallback:not([hidden]){display:block}
 ::view-transition-new(root){animation:vt-in .45s var(--ease-out) both}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0;transform:translateY(12px)}}
+@keyframes metal-drift{
+  from{background-position:0% 40%}
+  to{background-position:100% 60%}
+}
+@keyframes grain-glide{
+  from{background-position:0 0}
+  to{background-position:80px 80px}
+}
 
 @media (prefers-reduced-motion:reduce){
   @view-transition{navigation:none}
