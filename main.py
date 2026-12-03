@@ -12,7 +12,7 @@ from googleapiclient.discovery import build
 from google.oauth2.service_account import Credentials
 import http.client as httplib
 
-from flask import Flask, render_template, request, redirect, url_for, jsonify 
+from flask import Flask, abort, render_template, request, redirect, url_for, jsonify 
 
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')
@@ -204,8 +204,8 @@ def about_partnerships():
 
 @app.route('/news')
 def news():
-    """News & Media Page"""
-    return render_template('news.html')
+    """News & Media Page — press, then intern blogs."""
+    return blogs()
 
 
 @app.route('/resources')
@@ -367,34 +367,77 @@ def blog():
     return redirect(url_for('blogs'))
 
 
+def _post_sort_date(label):
+    """Newest-first ordering. Undated posts sort last. Fall maps to October."""
+    if not label or label == "Date TBA":
+        return datetime.min
+    if label.lower().startswith("fall "):
+        try:
+            return datetime(int(label.split()[-1]), 10, 1)
+        except ValueError:
+            return datetime.min
+    for fmt in ("%B %d, %Y", "%B %Y"):
+        try:
+            return datetime.strptime(label, fmt)
+        except ValueError:
+            continue
+    return datetime.min
+
+
+def _blog_entries(query):
+    """Every intern post and event recap, newest first."""
+    entries = []
+    for p in posts:
+        entries.append({
+            "href": f"/blogs/{p['id']}",
+            "title": p["title"],
+            "excerpt": p.get("excerpt", ""),
+            "author": p.get("author", ""),
+            "date": p.get("date", ""),
+            "read_time": p.get("read_time", ""),
+            "categories": p.get("categories", []),
+            "tags": p.get("tags", []),
+            "image": p.get("image"),
+            "image_alt": p.get("image_alt", p["title"]),
+            "image_fit": p.get("image_fit"),
+        })
+    for recap in EVENT_RECAPS:
+        entries.append({
+            "href": f"/events/{recap['slug']}",
+            "title": recap["title"],
+            "excerpt": recap.get("blurb", ""),
+            "author": recap.get("author", ""),
+            "date": recap.get("date", ""),
+            "read_time": "",
+            "categories": ["Events"],
+            "tags": [],
+            "image": image_if_present(recap.get("image")),
+            "image_alt": recap.get("image_alt", recap["title"]),
+            "image_fit": None,
+        })
+    if query:
+        q = query.lower()
+        entries = [
+            e for e in entries
+            if q in e["title"].lower()
+            or q in e["excerpt"].lower()
+            or q in e["author"].lower()
+            or any(q in c.lower() for c in e["categories"])
+            or any(q in t.lower() for t in e["tags"])
+        ]
+    entries.sort(key=lambda e: _post_sort_date(e["date"]), reverse=True)
+    return entries
+
+
 @app.route("/blogs", methods=['GET', 'POST'])
 def blogs():
-    """MVHS Tech Blog Page with search functionality"""
-    query = request.args.get('q', '').strip().lower()
-    subscribed_message = request.args.get('subscribed_message', '')
-    
-    # Filter posts by query (title, categories, tags, or excerpt)
-    if query:
-        filtered_posts = [
-            p for p in posts
-            if query in p["title"].lower()
-            or any(query in c.lower() for c in p["categories"])
-            or any(query in t.lower() for t in p["tags"])
-            or query in p["excerpt"].lower()
-        ]
-    else:
-        filtered_posts = posts
-    
-    # Separate featured and latest posts
-    featured_posts = [p for p in filtered_posts if p.get("featured")]
-    latest_posts = [p for p in filtered_posts if not p.get("featured")]
-    
+    """Media page: blogs and news as equal sections."""
+    query = request.args.get('q', '').strip()
     return render_template(
-        'blog.html',
-        featured_posts=featured_posts,
-        latest_posts=latest_posts,
+        'news.html',
+        blog_posts=_blog_entries(query),
         query=query,
-        subscribed_message=subscribed_message
+        subscribed_message=request.args.get('subscribed_message', ''),
     )
 
 
@@ -441,8 +484,7 @@ def subscribe():
     else:
         message = "Please enter a valid email."
     
-    # After subscribing, redirect back to /blogs with a message
-    return redirect(url_for('blogs', subscribed_message=message))
+    return redirect(url_for('news', subscribed_message=message) + '#blogs')
 
 
 @app.route('/focus/technical-projects')
@@ -482,6 +524,108 @@ EVENTS_UPCOMING = [
                  "everyone is already using. Details coming soon.",
     },
 ]
+def image_if_present(path):
+    """Use a photo only when the file is actually in static/images.
+
+    A missing file stays a striped Photo slot, so a recap can be published
+    before its picture exists. Drop the file at the path below and refresh.
+    """
+    if not path:
+        return None
+    full = os.path.join(app.root_path, "static", "images", path)
+    return path if os.path.isfile(full) else None
+
+
+# Written recaps linked from the Past events grid. Newest first once a date
+# is known; "Date TBA" until one is confirmed. Photo path is where to save
+# the picture — it shows automatically once that file exists.
+EVENT_RECAPS = [
+    {
+        "slug": "cte-advisory-ai",
+        "title": "AI in Career Technical Education",
+        "title_lead": "AI in Career Technical",
+        "title_em": "Education",
+        "kicker": "Advisory meeting",
+        "date": "Fall 2026",
+        "author": "Lucas Nam",
+        "place": "MVLA CTE Advisory Committee",
+        "blurb": "Tech interns spoke with educators, administrators, and industry "
+                 "professionals about how AI is changing CTE courses, from Commercial "
+                 "Art to Computer Science.",
+        "image": "events/cte-advisory-ai/hero.jpg",
+        "image_alt": "Tech interns at the MVLA CTE Advisory Committee meeting",
+        "paragraphs": [
+            "At the Fall 2026 MVLA CTE Advisory Committee meeting, the Tech Interns had an opportunity to speak with a broad range of members, including educators, administrators, and industry professionals, about how artificial intelligence is transforming CTE courses and our work as tech interns. We shared our firsthand experiences with AI, highlighting how it has influenced the way we approach projects, solve problems, and develop new skills.",
+            "In the Commercial Art pathway, we discussed how generative AI tools such as Canva and Adobe Firefly are used throughout the design process, particularly in ideation, rapid prototyping, exploring design variations, user testing, and gathering feedback. We also highlighted the implementation of an AI Index, which establishes guidelines for appropriate AI use throughout different stages of a project. In the Computer Science pathway, we explored how the curriculum has adapted to incorporate machine learning while maintaining an emphasis on fundamental programming skills and independent understanding. Through this presentation, we emphasized the importance of using AI as a tool to enhance our work while remaining in control as the decision-makers.",
+            "The CTE Advisory Committee meets twice a year, once in the fall and once in the spring, to evaluate existing pathways, explore new opportunities, and discuss how CTE courses can better prepare students for their future careers.",
+            "Through attending this meeting, we gained a better understanding of how AI is both a driving force for change and a test of adaptability for many CTE courses and industries. It was particularly interesting to hear different perspectives from industry professionals on how AI is changing workplace expectations and the skills employers value. The meeting also helped us recognize the importance of maintaining a balance between embracing emerging technologies and developing foundational skills, ultimately preparing students to adapt to an increasingly AI-driven workforce.",
+        ],
+    },
+    {
+        "slug": "mvla-challenge-team",
+        "title": "MVLA Challenge Team Presentation",
+        "title_lead": "MVLA Challenge Team",
+        "title_em": "Presentation",
+        "kicker": "Presentation",
+        "date": "Date TBA",
+        "author": "Raya Aghazadeh",
+        "place": "MVLA Challenge Team",
+        "blurb": "Tech interns shared a student perspective on AI with the MVLA "
+                 "Challenge Team, including what families raised at AI Parent Night "
+                 "and how Gemini Scheduled Actions can help with everyday tasks.",
+        "image": "events/mvla-challenge-team/hero.jpg",
+        "image_alt": "Tech interns presenting to the MVLA Challenge Team",
+        "paragraphs": [
+            "As part of the MVHS Principals Tech Internship Program I got to present with the tech interns at a meeting of the MVLA Challenge Team. The Challenge Team is a group of teachers, community leaders, groups and student representatives who come together to share resources, talk about the issues they face and look at ways of better supporting local youth and families.",
+            "Our goal was to get the community to understand the increasing role of intelligence in education, to share with them what the students are experiencing with AI and to make AI in general a bit more understandable and accessible. We presented the information from our Second Annual AI Parent Night, including the parent concerns and views on AI in education and the various uses of the AI tools.",
+            "My part was on Google's Gemini Scheduled Actions. I walked through how the feature works, how it can be used to automate things like email summarisation and information curation. I talked about its accessibility, its limitations and its potential uses. The point being that AI has uses beyond the academic world and can be a tool in our day to day lives to take care of less important tasks.",
+            "Presenting to the Challenge Team gave us the opportunity to bring a student's perspective to conversations which would otherwise be between teachers and community leaders. We were able to share our experience of using AI tools, share what we'd learned from our work with students and parents and in doing so help the group to get a better understanding of both the potential and the limitations of AI.",
+            "One of the things I took away was just how important it is to be able to explain technology to different audiences. You have to understand the tool in the first place, but you also have to be able to explain what it is for, demonstrate the applications and be able to answer people's questions. That's just as important. It's been a real help in terms of developing my presentation skills. It's given me a real insight into how our work as student tech interns can add to the conversation and the learning outside of our school community.",
+        ],
+    },
+    {
+        "slug": "lasd-ai-philosophy",
+        "title": "LASD AI Philosophy Project",
+        "title_lead": "LASD AI Philosophy",
+        "title_em": "Project",
+        "kicker": "Collaboration",
+        "date": "September 2025",
+        "author": "Caroline Yu",
+        "place": "Los Altos School District",
+        "blurb": "Tech interns worked with Los Altos School District to help shape "
+                 "guiding principles for responsible AI use, especially for students "
+                 "under 13.",
+        "image": "events/lasd-ai-philosophy/hero.jpg",
+        "image_alt": "Participants in the LASD AI Philosophy Project",
+        "paragraphs": [
+            "In September 2025, members of the MVHS Principal's Tech Internship collaborated with the Los Altos School District (LASD) to support the development of its AI philosophy. Through a series of collaborative discussions, the project aimed to bring together students, parents, educators, and administrators to establish guiding principles for responsible AI use in education, particularly for students under the age of 13.",
+            "During the first session, participants engaged in an interactive card game centered around AI. In small groups, participants discussed hypothetical scenarios involving AI in educational settings, including automated grading, school surveillance, and the limitations of AI tools in accommodating students with learning disabilities.",
+            "These scenarios sparked meaningful conversations surrounding student privacy, data security, algorithmic bias, accessibility, and the importance of human oversight. Participants also explored the need for adequate teacher training and the potential consequences of relying too heavily on AI in classrooms.",
+            "One particularly interesting observation was how closely students' perspectives aligned with those of educators, despite their different ages and experiences. Students demonstrated a strong awareness of the ethical challenges surrounding AI and contributed thoughtful questions and potential solutions.",
+            "In subsequent discussions, participants brainstormed and prioritized the values they believed should guide AI use within LASD. Through collaborative activities involving sticky notes, participants organized their ideas into broader categories and identified essential considerations for the district's AI philosophy.",
+            "Our Tech Interns helped facilitate these conversations by asking clarifying questions, encouraging participation, and helping groups organize and expand upon their ideas. Rather than directing the discussion, our interns worked to ensure that participants could develop their own perspectives and build upon one another's contributions.",
+            "This collaboration highlighted the value of including students in conversations about the technologies that directly impact their education. By bringing together individuals with different experiences and perspectives, the project encouraged a more comprehensive approach to responsible AI use.",
+            "Through initiatives like the LASD AI Philosophy Project, our Tech Internship hopes to continue supporting collaboration across school communities and ensuring that student voices are represented in discussions shaping the future of education.",
+        ],
+    },
+]
+
+
+def past_event_card(recap):
+    """The Past events card for a written recap."""
+    return {
+        "title": recap["title"],
+        "kicker": recap["kicker"],
+        "date": recap["date"],
+        "place": recap["place"],
+        "blurb": recap["blurb"],
+        "image": recap.get("image"),
+        "image_alt": recap.get("image_alt", recap["title"]),
+        "href": f"/events/{recap['slug']}",
+        "cta": "Read the recap",
+    }
+
+
 EVENTS_PAST = [
     {
         "title": "AI & Education Parent Night",
@@ -508,11 +652,38 @@ EVENTS_PAST = [
     },
 ]
 
+# Newest first: Fall 2026, then the undated Challenge Team presentation
+# (it recaps the September 2026 Parent Night), then September 2025.
+_recaps_by_slug = {r["slug"]: r for r in EVENT_RECAPS}
+EVENTS_PAST[1:1] = [
+    past_event_card(_recaps_by_slug[slug]) for slug in ("cte-advisory-ai", "mvla-challenge-team")
+]
+EVENTS_PAST.append(past_event_card(_recaps_by_slug["lasd-ai-philosophy"]))
+
+
+def _with_live_image(event):
+    shown = dict(event)
+    shown["image"] = image_if_present(event.get("image"))
+    return shown
+
 
 @app.route('/events')
 def events():
     """Events: upcoming and past"""
-    return render_template('events.html', upcoming=EVENTS_UPCOMING, past=EVENTS_PAST)
+    return render_template(
+        'events.html',
+        upcoming=EVENTS_UPCOMING,
+        past=[_with_live_image(e) for e in EVENTS_PAST],
+    )
+
+
+@app.route('/events/<slug>')
+def event_recap(slug):
+    """A written past-event recap. /events/ai-parent-night stays its own page."""
+    recap = next((r for r in EVENT_RECAPS if r["slug"] == slug), None)
+    if recap is None:
+        abort(404)
+    return render_template('event_recap.html', recap=_with_live_image(recap))
 
 
 # ---------------------------------------------------------------------------

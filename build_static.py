@@ -102,7 +102,7 @@ BLOG_SEARCH_JS = """
   if (!form) return;
   var input = form.querySelector('input[name="q"]');
   function cards() {
-    return document.querySelectorAll('.blog-card, .featured-post, article');
+    return document.querySelectorAll('#blogs .post-card');
   }
   function apply(q) {
     q = (q || '').trim().toLowerCase();
@@ -129,6 +129,9 @@ def main():
     routes = dict(ROUTES)
     for p in site.posts:
         routes[f"/blogs/{p['id']}"] = f"blogs/{p['id']}/index.html"
+    for recap in site.EVENT_RECAPS:
+        slug = recap["slug"]
+        routes[f"/events/{slug}"] = f"events/{slug}/index.html"
 
     # Snapshot the live Sheets figures once, at build time. If the Sheets
     # credentials are missing or dead, publish the page's "offline" state
@@ -160,7 +163,7 @@ def main():
         body = resp.get_data(as_text=True)
         if out.endswith(".html"):
             body = netlifyify_forms(body)
-            if route == "/blogs":
+            if route in ("/blogs", "/news"):
                 body = body.replace("</body>", BLOG_SEARCH_JS + "</body>")
 
         path = os.path.join(DIST, out)

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ recap.title }} | MVHS Tech Internship{% endblock %}
+{% block description %}{{ recap.blurb }}{% endblock %}
+
+{% block content %}
+<article class="event">
+
+  <section class="page-hero post-hero">
+    <div class="shell">
+      <a class="back-link" href="/events"><span class="arw">&larr;</span> All events</a>
+      <div class="post-meta-top">
+        <span class="tag tag--dark">{{ recap.kicker }}</span>
+        <span>{{ recap.date }}</span><span>&middot;</span><span>{{ recap.place }}</span>
+      </div>
+      <h1>{{ recap.title_lead }} <em>{{ recap.title_em }}</em></h1>
+      {% if recap.author %}<p class="byline">By {{ recap.author }}</p>{% endif %}
+    </div>
+  </section>
+
+  <section class="section post-section">
+    <div class="shell">
+
+      <figure class="post-hero-figure rv">
+        {% if recap.image %}
+          <img src="{{ url_for('static', filename='images/' ~ recap.image) }}"
+               alt="{{ recap.image_alt|default(recap.title) }}">
+        {% else %}
+          <div class="photo-slot"><span>Photo</span></div>
+        {% endif %}
+      </figure>
+
+      <div class="prose rv">
+        {% for para in recap.paragraphs %}
+          <p>{{ para }}</p>
+        {% endfor %}
+      </div>
+
+    </div>
+  </section>
+
+</article>
+{% endblock %}
