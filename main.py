@@ -327,12 +327,6 @@ def donation_api():
         return jsonify({"error": "unavailable"}), 503
 
 
-@app.route('/merch')
-def merch():
-    """Merch Page"""
-    return render_template('merch.html')
-
-
 @app.route('/meet-the-team')
 def meet_the_team():
     """Old team URL"""

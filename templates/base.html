@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2A2A2A">
+<meta name="theme-color" content="#212721">
 <title>{% block title %}MVHS Tech Internship{% endblock %}</title>
 <meta name="description" content="{% block description %}Student-led technology support, AI innovation, and digital learning at Mountain View High School.{% endblock %}">
 <link rel="icon" href="{{ url_for('static', filename='images/logo.png') }}">
@@ -40,7 +40,7 @@
       <a href="/contact" class="nav-link {% if request.path.startswith('/contact') %}active{% endif %}">Contact</a>
     </nav>
 
-    <a href="/donations" class="btn btn--solid btn--sm {% if request.path in ['/donations','/merch'] %}is-here{% endif %}" style="margin-left:8px">
+    <a href="/donations" class="btn btn--solid btn--sm {% if request.path == '/donations' %}is-here{% endif %}" style="margin-left:8px">
       Support Us <span class="arw">→</span>
     </a>
 
@@ -91,7 +91,6 @@
         <a href="/news">Media</a>
         <a href="/contact">Contact Us</a>
         <a href="/donations">Donations</a>
-        <a href="/merch">Merch</a>
       </div>
     </div>
     <div class="foot-bot">

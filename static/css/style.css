@@ -9,9 +9,9 @@
    Open Sans is loaded from Google Fonts in base.html. */
 :root{
   /* official palette */
-  --navy-900:#2A2A2A;      /* a step above pitch black */
-  --navy-800:#2A2A2A;
-  --navy-700:#2A2A2A;
+  --navy-900:#212721;      /* Black, PMS Black 3 C — HEX #212721 */
+  --navy-800:#212721;
+  --navy-700:#212721;
   --ink:#212721;
   --ink-70:#63666A;        /* Cool Gray 10 — HEX #63666A */
   --ink-52:#63666A;
@@ -87,8 +87,8 @@ p:last-child{margin-bottom:0}
   width:var(--shell);height:var(--header-h);
   display:flex;align-items:center;gap:20px;
   padding:0 10px 0 18px;border-radius:999px;position:relative;isolation:isolate;
-  background:#2A2A2A;
-  border:1px solid #2A2A2A;
+  background:#212721;
+  border:1px solid #212721;
   box-shadow:none;
   transition:background .55s var(--ease-out),border-color .55s var(--ease-out),
              box-shadow .55s var(--ease-out),color .55s var(--ease-out);
@@ -430,7 +430,7 @@ body.hero-ready .scroll-hint{opacity:1}
    ========================================================================== */
 .section{padding:clamp(72px,10vw,128px) 0;position:relative}
 .section--paper{background:var(--paper);border-block:1px solid var(--hairline-2)}
-.section--ink{background:#2A2A2A;color:#fff}
+.section--ink{background:#212721;color:#fff}
 .section--ink .eyebrow{color:rgba(255,255,255,.42)}
 .section--ink p{color:rgba(255,255,255,.66)}
 
@@ -454,6 +454,9 @@ body.hero-ready .scroll-hint{opacity:1}
 .card.has-figure > :not(.card-figure){margin-inline:26px}
 .card.has-figure > .card-num{margin-top:24px}
 .card.has-figure > *:last-child{margin-bottom:26px}
+/* the three pillars: a tall photo so each card reads as a column */
+.pillar-card{height:100%}
+.pillar-card .card-figure{aspect-ratio:3/4}
 
 /* generic card */
 .card{
@@ -481,6 +484,9 @@ body.hero-ready .scroll-hint{opacity:1}
   color:var(--yellow-deep);display:block;margin-bottom:16px;
 }
 .card-link{text-decoration:none;color:inherit;display:block}
+.grid:has(.pillar-card){align-items:stretch}
+a.pillar-card{display:flex;flex-direction:column;height:100%}
+a.pillar-card p{flex:1}
 
 /* stats: digits roll up into place */
 .odo{display:inline-flex;align-items:flex-start}
@@ -533,7 +539,7 @@ body.hero-ready .scroll-hint{opacity:1}
 .cta-band{
   position:relative;overflow:hidden;
   border-radius:28px;padding:clamp(44px,6vw,76px);text-align:center;
-  color:#fff;background:#2A2A2A;
+  color:#fff;background:#212721;
 }
 .cta-band h2{font-size:clamp(26px,3.8vw,46px);letter-spacing:-.038em;margin-bottom:14px}
 .cta-band h2 em{font-style:normal;font-weight:600;color:var(--yellow)}
@@ -542,7 +548,7 @@ body.hero-ready .scroll-hint{opacity:1}
 
 /* ---- interior page hero (all non-home pages) ---- */
 .page-hero{
-  position:relative;background:#2A2A2A;color:#fff;overflow:hidden;
+  position:relative;background:#212721;color:#fff;overflow:hidden;
   padding:calc(var(--header-h) + clamp(76px,13vh,132px)) 0 clamp(56px,8vw,92px);
 }
 .page-hero::before{content:none}
@@ -630,7 +636,7 @@ body.hero-ready .scroll-hint{opacity:1}
   border:1px solid var(--hairline);border-radius:24px;overflow:hidden;
   background:var(--white);
 }
-.press-shot{position:relative;aspect-ratio:2/1;background:#2A2A2A;overflow:hidden;
+.press-shot{position:relative;aspect-ratio:2/1;background:#212721;overflow:hidden;
   border-bottom:1px solid var(--hairline)}
 .press-shot img{width:100%;height:100%;object-fit:cover;object-position:left top;
   position:relative;z-index:1}
@@ -775,7 +781,7 @@ body.hero-ready .scroll-hint{opacity:1}
 /* ============================================================================
    FOOTER
    ========================================================================== */
-.site-footer{background:#2A2A2A;color:#fff;padding:clamp(56px,8vw,84px) 0 30px}
+.site-footer{background:#212721;color:#fff;padding:clamp(56px,8vw,84px) 0 30px}
 .foot-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding-bottom:44px;
   border-bottom:1px solid rgba(255,255,255,.10)}
 .foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:16px}
@@ -824,7 +830,7 @@ body.hero-ready .scroll-hint{opacity:1}
   /* mobile sheet nav */
   .mobile-nav{
     display:flex;
-    position:fixed;inset:0;z-index:110;background:#2A2A2A;
+    position:fixed;inset:0;z-index:110;background:#212721;
     backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);
     display:flex;flex-direction:column;justify-content:center;padding:0 32px;gap:4px;
     opacity:0;visibility:hidden;transition:opacity .4s var(--ease-out),visibility .4s;

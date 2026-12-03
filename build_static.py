@@ -33,7 +33,6 @@ ROUTES = {
     "/contact/success": "contact/success/index.html",
     "/donations": "donations/index.html",
     "/api/donation_data": "api/donation_data",
-    "/merch": "merch/index.html",
     "/blogs": "blogs/index.html",
     "/focus/technical-projects": "focus/technical-projects/index.html",
     "/focus/community-events": "focus/community-events/index.html",
