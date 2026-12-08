@@ -1,5 +1,24 @@
 [
   {
+    "id": 11,
+    "title": "AI Philosophy Workshop: Building LASD’s AI Guidelines",
+    "excerpt": "Tech interns worked with Los Altos School District to help shape guiding principles for responsible AI use, especially for students under 13.",
+    "author": "Caroline Yu",
+    "date": "September 2025",
+    "read_time": "3 min read",
+    "categories": [
+      "Events"
+    ],
+    "tags": [
+      "AI",
+      "Workshops",
+      "AI Ethics",
+      "LASD"
+    ],
+    "featured": false,
+    "content": "In September 2025, members of the MVHS Principal's Tech Internship collaborated with the Los Altos School District (LASD) to support the development of its AI philosophy. Through a series of collaborative discussions, the project aimed to bring together students, parents, educators, and administrators to establish guiding principles for responsible AI use in education, particularly for students under the age of 13.\n\nDuring the first session, participants engaged in an interactive card game centered around AI. In small groups, participants discussed hypothetical scenarios involving AI in educational settings, including automated grading, school surveillance, and the limitations of AI tools in accommodating students with learning disabilities.\n\nThese scenarios sparked meaningful conversations surrounding student privacy, data security, algorithmic bias, accessibility, and the importance of human oversight. Participants also explored the need for adequate teacher training and the potential consequences of relying too heavily on AI in classrooms.\n\nOne particularly interesting observation was how closely students' perspectives aligned with those of educators, despite their different ages and experiences. Students demonstrated a strong awareness of the ethical challenges surrounding AI and contributed thoughtful questions and potential solutions.\n\nIn subsequent discussions, participants brainstormed and prioritized the values they believed should guide AI use within LASD. Through collaborative activities involving sticky notes, participants organized their ideas into broader categories and identified essential considerations for the district's AI philosophy.\n\nOur Tech Interns helped facilitate these conversations by asking clarifying questions, encouraging participation, and helping groups organize and expand upon their ideas. Rather than directing the discussion, our interns worked to ensure that participants could develop their own perspectives and build upon one another's contributions.\n\nThis collaboration highlighted the value of including students in conversations about the technologies that directly impact their education. By bringing together individuals with different experiences and perspectives, the project encouraged a more comprehensive approach to responsible AI use.\n\nThrough initiatives like the LASD AI Philosophy Project, our Tech Internship hopes to continue supporting collaboration across school communities and ensuring that student voices are represented in discussions shaping the future of education."
+  },
+  {
     "id": 9,
     "title": "Platform Evaluation: Testing Knowt and Bringing Student Feedback to Edtech",
     "excerpt": "We gave interns free and premium access to Knowt, ran user diaries and focus groups, and presented our findings directly to the company's CEO.",

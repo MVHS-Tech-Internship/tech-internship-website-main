@@ -5,18 +5,29 @@
   <div class="shell">
     <span class="eyebrow">Educational initiatives</span>
     <h1>Community <em>Events</em></h1>
-    <p>We organize student-led events for families, teachers, and students around technology and AI. These events bring our community together to explore the potential and responsible use of emerging technologies in education.</p>
+    <p>We share student ideas about technology and AI through workshops, panels, and conversations with families, educators, and students. Each event gives our community a chance to ask questions, try new tools, and shape how they’re used in schools.</p>
   </div>
 </section>
 <section class="section">
   <div class="shell">
     <div class="grid grid-3 rv-stagger">
-      <div class="card has-figure"><div class="card-figure"><div class="photo-slot"><span>Photo</span></div></div>
-        <span class="card-num">01</span><h3>AI Philosophy Workshops</h3><p>Student-run sessions on the ethics and limits of the tools everyone is already using.</p></div>
-      <a class="card has-figure card-link" href="/events/ai-parent-night"><div class="card-figure"><img src="{{ url_for('static', filename='images/events/ai-parent-night/panel-wide-sm.jpg') }}" alt="The panel at AI &amp; Education Parent Night" loading="lazy"></div>
-        <span class="card-num">02</span><h3>AI &amp; Education Parent Night</h3><p>Our second annual evening for families on what AI in the classroom actually looks like. 65 parents, four guest speakers.</p><span class="go">See the recap <span class="arw">&rarr;</span></span></a>
-      <div class="card has-figure"><div class="card-figure"><div class="photo-slot"><span>Photo</span></div></div>
-        <span class="card-num">03</span><h3>Student Tech Workshops</h3><p>Hands-on sessions that make emerging technology usable, not just talked about.</p></div>
+      <a class="card card-link" href="{{ url_for('blog_post', post_id=11) }}">
+        <h3>AI Philosophy Workshops</h3>
+        <p>How interns helped the Los Altos School District explore what responsible AI use could look like in schools.</p>
+        <span class="go">Read the workshop blog</span>
+      </a>
+      <article class="card has-figure">
+        <div class="card-figure"><img src="{{ url_for('static', filename='images/events/ai-parent-night/panel-wide-sm.jpg') }}" alt="The panel at AI &amp; Education Parent Night" loading="lazy"></div>
+        <h3>AI &amp; Education Parent Night</h3>
+        <p>Our annual conversation with families about what AI in the classroom actually looks like.</p>
+        <p><a href="{{ url_for('blog_post', post_id=2) }}" class="go">Read the first Parent Night blog</a></p>
+        <p><a href="/events/ai-parent-night" class="go">See the second Parent Night recap</a></p>
+      </article>
+      <article class="card">
+        <h3>Student Tech Workshops</h3>
+        <p>Hands-on sessions where students try emerging tools and discuss how they fit into their schoolwork.</p>
+        <a href="{{ url_for('blogs') }}#blogs" class="go">Explore intern blogs</a>
+      </article>
     </div>
     <div class="cta-band rv" style="margin-top:clamp(48px,6vw,76px)">
       <h2>Get in Touch</h2>

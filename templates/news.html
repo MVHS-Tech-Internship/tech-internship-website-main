@@ -5,10 +5,15 @@
 {% block content %}
 
 <section class="page-hero">
-  <div class="shell">
-    <span class="eyebrow">Media</span>
-    <h1>News and <em>blogs</em></h1>
-    <p>Press coverage and the stories our interns write.</p>
+  <div class="shell media-hero">
+    <div>
+      <h1>News and <em>blogs</em></h1>
+      <p>Press coverage and the stories our interns write.</p>
+      <a href="https://www.instagram.com/mvhs.tech/" target="_blank" rel="noopener" class="btn btn--solid media-instagram">
+        <i class="fa-brands fa-instagram" aria-hidden="true"></i> @mvhs.tech on Instagram
+      </a>
+    </div>
+    <span class="media-spartan" aria-hidden="true"><span></span></span>
   </div>
 </section>
 
@@ -105,13 +110,7 @@
         </div>
       </article>
 
-      <div class="grid grid-2" style="margin-top:20px">
-        <a class="card card-link" href="https://www.instagram.com/mvhs.tech" target="_blank" rel="noopener">
-          <span class="card-num">Follow us</span>
-          <h3>@mvhs.tech on Instagram</h3>
-          <p>Stay connected and see our latest updates from events, projects, and the team.</p>
-          <span class="go">Follow <span class="arw">&rarr;</span></span>
-        </a>
+      <div style="margin-top:20px">
         <a class="card card-link" href="/contact">
           <span class="card-num">Press</span>
           <h3>Covering us?</h3>
@@ -126,6 +125,34 @@
 
 {% block extra_css %}
 <style>
+  .media-hero{display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .media-instagram{margin-top:24px}
+  .media-spartan{
+    position:relative;display:block;flex:0 0 clamp(88px,17vw,190px);
+    aspect-ratio:1;margin-inline:clamp(0px,5vw,72px);
+    border:1px solid rgba(255,255,255,.25);border-radius:50%;
+    background:radial-gradient(circle at 40% 35%,rgba(255,198,0,.13),transparent 72%);
+  }
+  .media-spartan::before,.media-spartan > span{content:"";position:absolute;background:#FFC600}
+  .media-spartan::before{
+    inset:14% 12% 46% 20%;
+    clip-path:polygon(0 84%,9% 43%,29% 15%,55% 0,78% 7%,98% 32%,100% 57%,78% 32%,53% 26%,31% 37%,17% 62%,14% 100%);
+  }
+  .media-spartan > span{
+    inset:29% 14% 14% 30%;
+    background:linear-gradient(135deg,#fff0b1,#FFC600 55%,#a87903);
+    clip-path:polygon(0 42%,8% 20%,31% 3%,57% 0,82% 11%,92% 29%,100% 32%,97% 47%,78% 43%,53% 44%,54% 54%,78% 51%,94% 54%,89% 68%,94% 100%,73% 86%,67% 67%,51% 65%,43% 99%,25% 89%,13% 68%);
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .media-spartan{animation:media-mark-in .65s var(--ease-out) both}
+    .media-tab,.media-instagram{transition:transform .22s ease,background-color .22s ease}
+    .media-tab:hover,.media-instagram:hover{transform:translateY(-2px)}
+    @keyframes media-mark-in{from{opacity:0;transform:translateY(8px)}}
+  }
+  @media (max-width:540px){
+    .media-hero{gap:12px}
+    .media-spartan{flex-basis:68px;margin-inline:0}
+  }
   .media-switch{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:clamp(28px,4vw,40px)}
   .media-tab{
     font-family:var(--support);font-size:clamp(18px,2vw,22px);font-weight:700;

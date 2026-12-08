@@ -77,13 +77,18 @@
 
   /* ------------------------------------------- odometer digits on stats -- */
   document.querySelectorAll('[data-odo]').forEach(function (el) {
-    var target = String(parseInt(el.dataset.odo, 10) || 0);
+    var target = (parseInt(el.dataset.odo, 10) || 0).toLocaleString('en-US');
     var suffix = el.dataset.suffix || '';
 
     // build a column of 0-9 per digit; the column slides to its final digit
     var wrap = document.createElement('span');
     wrap.className = 'odo';
-    var cols = target.split('').map(function (d) {
+    var cols = [];
+    target.split('').forEach(function (d) {
+      if (d === ',') {
+        wrap.appendChild(document.createTextNode(d));
+        return;
+      }
       var cell = document.createElement('span');
       cell.className = 'odo-d';
       var col = document.createElement('span');
@@ -95,7 +100,7 @@
       }
       cell.appendChild(col);
       wrap.appendChild(cell);
-      return { col: col, digit: parseInt(d, 10) };
+      cols.push({ col: col, digit: parseInt(d, 10) });
     });
     if (suffix) {
       var sfx = document.createElement('span');

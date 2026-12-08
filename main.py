@@ -402,6 +402,8 @@ def _blog_entries(query):
             "image_fit": p.get("image_fit"),
         })
     for recap in EVENT_RECAPS:
+        if recap.get("blog_id"):
+            continue
         entries.append({
             "href": f"/events/{recap['slug']}",
             "title": recap["title"],
@@ -585,6 +587,7 @@ EVENT_RECAPS = [
     },
     {
         "slug": "lasd-ai-philosophy",
+        "blog_id": 11,
         "title": "LASD AI Philosophy Project",
         "title_lead": "LASD AI Philosophy",
         "title_em": "Project",
@@ -597,16 +600,7 @@ EVENT_RECAPS = [
                  "under 13.",
         "image": "events/lasd-ai-philosophy/hero.jpg",
         "image_alt": "Participants in the LASD AI Philosophy Project",
-        "paragraphs": [
-            "In September 2025, members of the MVHS Principal's Tech Internship collaborated with the Los Altos School District (LASD) to support the development of its AI philosophy. Through a series of collaborative discussions, the project aimed to bring together students, parents, educators, and administrators to establish guiding principles for responsible AI use in education, particularly for students under the age of 13.",
-            "During the first session, participants engaged in an interactive card game centered around AI. In small groups, participants discussed hypothetical scenarios involving AI in educational settings, including automated grading, school surveillance, and the limitations of AI tools in accommodating students with learning disabilities.",
-            "These scenarios sparked meaningful conversations surrounding student privacy, data security, algorithmic bias, accessibility, and the importance of human oversight. Participants also explored the need for adequate teacher training and the potential consequences of relying too heavily on AI in classrooms.",
-            "One particularly interesting observation was how closely students' perspectives aligned with those of educators, despite their different ages and experiences. Students demonstrated a strong awareness of the ethical challenges surrounding AI and contributed thoughtful questions and potential solutions.",
-            "In subsequent discussions, participants brainstormed and prioritized the values they believed should guide AI use within LASD. Through collaborative activities involving sticky notes, participants organized their ideas into broader categories and identified essential considerations for the district's AI philosophy.",
-            "Our Tech Interns helped facilitate these conversations by asking clarifying questions, encouraging participation, and helping groups organize and expand upon their ideas. Rather than directing the discussion, our interns worked to ensure that participants could develop their own perspectives and build upon one another's contributions.",
-            "This collaboration highlighted the value of including students in conversations about the technologies that directly impact their education. By bringing together individuals with different experiences and perspectives, the project encouraged a more comprehensive approach to responsible AI use.",
-            "Through initiatives like the LASD AI Philosophy Project, our Tech Internship hopes to continue supporting collaboration across school communities and ensuring that student voices are represented in discussions shaping the future of education.",
-        ],
+        "paragraphs": next(p["content"].split("\n\n") for p in posts if p["id"] == 11),
     },
 ]
 
@@ -658,7 +652,9 @@ _recaps_by_slug = {r["slug"]: r for r in EVENT_RECAPS}
 EVENTS_PAST[1:1] = [
     past_event_card(_recaps_by_slug[slug]) for slug in ("cte-advisory-ai", "mvla-challenge-team")
 ]
-EVENTS_PAST.append(past_event_card(_recaps_by_slug["lasd-ai-philosophy"]))
+_lasd_event = past_event_card(_recaps_by_slug["lasd-ai-philosophy"])
+_lasd_event.update(href="/blogs/11", cta="Read the workshop recap")
+EVENTS_PAST.append(_lasd_event)
 
 
 def _with_live_image(event):
