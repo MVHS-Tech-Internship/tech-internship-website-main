@@ -9,9 +9,14 @@
     <div>
       <h1>News and <em>blogs</em></h1>
       <p>Press coverage and the stories our interns write.</p>
-      <a href="https://www.instagram.com/mvhs.tech/" target="_blank" rel="noopener" class="btn btn--solid media-instagram">
-        <i class="fa-brands fa-instagram" aria-hidden="true"></i> @mvhs.tech on Instagram
-      </a>
+      <div class="btn-row media-socials">
+        <a href="https://www.instagram.com/mvhs.tech/" target="_blank" rel="noopener" class="btn btn--solid media-social">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i> @mvhs.tech on Instagram
+        </a>
+        <a href="https://www.linkedin.com/company/mvhs-principal-s-tech-internship/" target="_blank" rel="noopener" class="btn media-social">
+          <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn
+        </a>
+      </div>
     </div>
     <span class="media-spartan" aria-hidden="true"><span></span></span>
   </div>
@@ -48,7 +53,7 @@
                 <img src="{{ url_for('static', filename='images/' ~ p.image) }}"
                      alt="{{ p.image_alt|default(p.title) }}" loading="lazy">
               {% else %}
-                <div class="photo-slot"><span>Photo</span></div>
+                <div class="post-art post-art--{{ ((p.title.split()|length) + (p.title.split()[0]|length)) % 3 }}" aria-hidden="true"></div>
               {% endif %}
             </div>
             <div class="post">
@@ -126,7 +131,7 @@
 {% block extra_css %}
 <style>
   .media-hero{display:flex;align-items:center;justify-content:space-between;gap:32px}
-  .media-instagram{margin-top:24px}
+  .media-socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
   .media-spartan{
     position:relative;display:block;flex:0 0 clamp(88px,17vw,190px);
     aspect-ratio:1;margin-inline:clamp(0px,5vw,72px);
@@ -145,8 +150,8 @@
   }
   @media (prefers-reduced-motion:no-preference){
     .media-spartan{animation:media-mark-in .65s var(--ease-out) both}
-    .media-tab,.media-instagram{transition:transform .22s ease,background-color .22s ease}
-    .media-tab:hover,.media-instagram:hover{transform:translateY(-2px)}
+    .media-tab,.media-social{transition:transform .22s ease,background-color .22s ease}
+    .media-tab:hover,.media-social:hover{transform:translateY(-2px)}
     @keyframes media-mark-in{from{opacity:0;transform:translateY(8px)}}
   }
   @media (max-width:540px){

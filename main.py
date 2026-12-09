@@ -80,7 +80,6 @@ ROADMAP = [
         "image_alt": "Tech interns working together on laptops at a table on campus",
     },
     {
-        "date": "Ongoing",
         "tba": False,
         "color": "#2E9E75",
         "title": "Knowt Partnership",
@@ -99,7 +98,7 @@ ROADMAP = [
         "title": "AI & Education Parent Night",
         "blurb": "65 parents, four guest speakers, and one question: what "
                  "does AI mean for our students?",
-        "href": "/events/ai-parent-night",
+        "href": "/blogs/12",
         "cta": "See the recap",
         "image": "events/ai-parent-night/hero.jpg",
         "image_alt": "Panelists on stage at AI & Education Parent Night",
@@ -177,7 +176,7 @@ EBOARD = [
 
 # 2026-27 interns not on the e-board, by last name.
 INTERNS = [{"name": n} for n in [
-    "Raya Aghazadeh", "Mihika Bobbarjung", "Alec Corcoran", "Manuel Diuk",
+    "Raya Aghazadeh", "Mihika Bobbarjung", "Manuel Diuk",
     "Emma Fei", "Ilan Gerber", "Rishi Jindal", "Colby Liu", "Caroline Yu",
     "Nathalie Zhang",
 ]]
@@ -630,19 +629,8 @@ EVENTS_PAST = [
                  "MVHS, and one question: what does AI mean for our students?",
         "image": "events/ai-parent-night/hero.jpg",
         "image_alt": "Panelists on stage at AI & Education Parent Night",
-        "href": "/events/ai-parent-night", "cta": "See the full recap",
+        "href": "/blogs/12", "cta": "See the full recap",
         "featured": True,
-    },
-    {
-        "title": "AI Parent Night",
-        "kicker": "First annual",
-        "date": "September 24, 2025",
-        "place": "Mountain View High School",
-        "blurb": "Our first evening for families on how AI is used in the "
-                 "classroom, with a panel of district and school leaders.",
-        "image": "ai-parent-night-2025.jpg",
-        "image_alt": "Panelists and student moderators at the 2025 AI Parent Night",
-        "href": "/blogs/2", "cta": "Read Sean Lin's recap",
     },
 ]
 
@@ -675,7 +663,7 @@ def events():
 
 @app.route('/events/<slug>')
 def event_recap(slug):
-    """A written past-event recap. /events/ai-parent-night stays its own page."""
+    """A written past-event recap."""
     recap = next((r for r in EVENT_RECAPS if r["slug"] == slug), None)
     if recap is None:
         abort(404)
@@ -683,40 +671,10 @@ def event_recap(slug):
 
 
 # ---------------------------------------------------------------------------
-# AI & EDUCATION PARENT NIGHT (Sept 29, 2026) - drives /events/ai-parent-night.
-# Copy is condensed from the interns' recap-video script. Photos are in
-# static/images/events/ai-parent-night/, the recap video in static/video/.
-# Speaker order matches the panel slide shown at the event.
-# ---------------------------------------------------------------------------
-AI_PARENT_NIGHT = {
-    "speakers": [
-        {"name": "Julia Wilkowski", "role": "Head of Learning Science",
-         "org": "Google", "photo": "speaker-wilkowski.jpg"},
-        {"name": "Isabelle Hau", "role": "Executive Director",
-         "org": "Stanford Accelerator for Learning", "photo": "speaker-hau.jpg"},
-        {"name": "Bob Fishtrom", "role": "Director of IT Services",
-         "org": "MVLA School District", "photo": "speaker-fishtrom.jpg"},
-        {"name": "Abigail Dennison", "role": "Teacher",
-         "org": "Mountain View High School", "photo": "speaker-dennison.jpg"},
-    ],
-    "gallery": [
-        {"file": "panel-wide", "alt": "The full panel on stage in front of a room of parents", "wide": True},
-        {"file": "julia-wilkowski", "alt": "Julia Wilkowski of Google answering a question"},
-        {"file": "isabelle-hau", "alt": "Isabelle Hau of the Stanford Accelerator for Learning speaking, seen from the audience"},
-        {"file": "intern-speaking", "alt": "A tech intern speaking to the room"},
-        {"file": "abigail-dennison", "alt": "Abigail Dennison, an MVHS teacher, speaking on the panel"},
-        {"file": "interns-intro", "alt": "Tech interns at the front of the room as the panel begins"},
-        {"file": "audience", "alt": "Students in the audience listening to the panel"},
-        {"file": "intern-presenting", "alt": "A tech intern presenting survey results"},
-        {"file": "after-the-panel", "alt": "Speakers together after the event"},
-    ],
-}
-
-
 @app.route('/events/ai-parent-night')
 def event_ai_parent_night():
-    """AI & Education Parent Night recap"""
-    return render_template('event_ai_parent_night.html', event=AI_PARENT_NIGHT)
+    """Keep existing event links working with the video-first blog recap."""
+    return blog_post(12)
 
 
 @app.route('/focus/tech-support')

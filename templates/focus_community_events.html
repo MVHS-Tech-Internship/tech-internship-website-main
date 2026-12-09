@@ -11,24 +11,26 @@
 <section class="section">
   <div class="shell">
     <div class="grid grid-3 rv-stagger">
-      <a class="card card-link" href="{{ url_for('blog_post', post_id=11) }}">
+      <a class="card has-figure card-link" href="{{ url_for('blog_post', post_id=11) }}">
+        <div class="card-figure"><div class="photo-slot" aria-hidden="true"><span>Workshop photo coming soon</span></div></div>
         <h3>AI Philosophy Workshops</h3>
         <p>How interns helped the Los Altos School District explore what responsible AI use could look like in schools.</p>
         <span class="go">Read the workshop blog</span>
       </a>
       <article class="card has-figure">
         <div class="card-figure"><img src="{{ url_for('static', filename='images/events/ai-parent-night/panel-wide-sm.jpg') }}" alt="The panel at AI &amp; Education Parent Night" loading="lazy"></div>
-        <h3>AI &amp; Education Parent Night</h3>
+        <h3>Second Annual AI &amp; Education Parent Night</h3>
         <p>Our annual conversation with families about what AI in the classroom actually looks like.</p>
-        <p><a href="{{ url_for('blog_post', post_id=2) }}" class="go">Read the first Parent Night blog</a></p>
-        <p><a href="/events/ai-parent-night" class="go">See the second Parent Night recap</a></p>
+        <p><a href="{{ url_for('blog_post', post_id=12) }}" class="go">See the second Parent Night recap</a></p>
       </article>
       <article class="card">
         <h3>Student Tech Workshops</h3>
         <p>Hands-on sessions where students try emerging tools and discuss how they fit into their schoolwork.</p>
-        <a href="{{ url_for('blogs') }}#blogs" class="go">Explore intern blogs</a>
       </article>
     </div>
+    <p class="rv" style="margin-top:24px">
+      <a href="{{ url_for('blogs') }}#blogs" class="btn btn--dark">See more about our events</a>
+    </p>
     <div class="cta-band rv" style="margin-top:clamp(48px,6vw,76px)">
       <h2>Get in Touch</h2>
       <p>We run sessions for students, staff, families, and other schools.</p>
