@@ -27,7 +27,7 @@
             {% endif %}
           </div>
           <div class="m-body">
-          <div class="date {{ 'tba' if m.tba }}"><span class="dot" style="background:{{ m.color }}"></span>{{ m.date }}</div>
+          {% if m.date %}<div class="date {{ 'tba' if m.tba }}"><span class="dot" style="background:{{ m.color }}"></span>{{ m.date }}</div>{% endif %}
           <h3>{{ m.title }}</h3>
           <p>{{ m.blurb }}</p>
           {% if m.href %}<a class="go" href="{{ m.href }}"{% if m.external %} target="_blank" rel="noopener"{% endif %}>{{ m.cta }} <span class="arw">&rarr;</span></a>{% endif %}
@@ -99,7 +99,7 @@
       <ul class="timeline">
         {% for m in roadmap %}
         <li style="--c:{{ m.color }}">
-          <div class="tl-date {{ 'tba' if m.tba }}">{{ m.date }}</div>
+          {% if m.date %}<div class="tl-date {{ 'tba' if m.tba }}">{{ m.date }}</div>{% endif %}
           <h3>{{ m.title }}</h3>
           <p>{{ m.blurb }}</p>
           {% if m.href %}<a class="go" href="{{ m.href }}"{% if m.external %} target="_blank" rel="noopener"{% endif %}>{{ m.cta }} <span class="arw">&rarr;</span></a>{% endif %}
@@ -139,8 +139,8 @@
     </div>
 
     <div class="stats rv" style="margin-top:clamp(44px,6vw,72px)">
-      <div class="stat"><div class="n" data-odo="2000" data-suffix="+">0</div><div class="l">Students &amp; staff supported</div></div>
-      <div class="stat"><div class="n" data-odo="12" data-suffix="+">0</div><div class="l">Events &amp; conferences</div></div>
+      <div class="stat"><div class="n" data-odo="10000" data-suffix="+">10,000+</div><div class="l">People reached</div></div>
+      <div class="stat"><div class="n" data-odo="30" data-suffix="+">30+</div><div class="l">Events &amp; conferences</div></div>
       <div class="stat"><div class="n" data-odo="10" data-suffix="+">0</div><div class="l">AI tools &amp; projects</div></div>
     </div>
   </div>

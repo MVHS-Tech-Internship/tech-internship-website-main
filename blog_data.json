@@ -1,5 +1,46 @@
 [
   {
+    "id": 12,
+    "title": "What Families Asked at Our Second AI & Education Parent Night",
+    "excerpt": "Before our second Parent Night, we surveyed 148 parents and 74 staff members. Their responses helped shape a panel conversation about AI at school.",
+    "author": "MVHS Tech Internship",
+    "date": "September 29, 2026",
+    "read_time": "2 min read",
+    "categories": [
+      "Events"
+    ],
+    "tags": [
+      "AI",
+      "Parent Night",
+      "Education"
+    ],
+    "featured": false,
+    "image": "events/ai-parent-night/panel-wide-sm.jpg",
+    "image_alt": "Guest speakers at the second AI & Education Parent Night",
+    "video": "video/ai-parent-night-recap.mp4",
+    "video_poster": "images/events/ai-parent-night/recap-poster.jpg",
+    "content": "On Tuesday, September 29th, the MVHS Tech Internship hosted its 2nd Annual AI and Education Parent Night, bringing together 65 parents, 13 student tech interns, and 4 guest speakers for an evening of discussion about artificial intelligence (AI) in education. From 6:30-8:30 PM, the event aimed to bridge gaps between students, parents, and educators by exploring the opportunities and challenges that AI presents in education and beyond.\n\nIn preparation for the event, we surveyed 148 parents and 74 staff members to better understand their experiences with AI, their concerns, and the topics they hoped that the panel would address. The results revealed a shared interest in how AI can enhance education while preserving critical thinking, academic integrity, and independent learning. While many parents expressed concerns about students becoming overly dependent on AI, staff highlighted the use of AI tools to support lesson planning, create educational materials, and adapt instruction to different student needs. These findings helped shape the evening's discussion.\n\nOur four panelist speakers were the highlight of the evening, each having perspectives from technology, educational research, district leadership, and classroom teaching. Julia Wilkowski, Head of Learning Science at Google, shared her expertise in integrating learning science into AI-powered educational tools and personal perspectives as a parent. Isabelle C. Hau, Executive Director of the Stanford Accelerator for Learning, emphasized the importance of meaningful learning in an increasingly AI-driven world. Bob Fishtrom, Director of Information Technology Services for the Mountain View-Los Altos Union High School District, represented the district's approach to edtech. Last, but not least, Abigail Dennison, a teacher at Mountain View High School, offered insight into the practical implications of AI in her classroom at MVHS.\n\nThroughout the panel, the conversation discussed topics like how students can use AI as a learning tool without sacrificing critical thinking and how schools can navigate evolving expectations regarding academic integrity using AI. The discussion addressed broader concerns surrounding misinformation, digital privacy, and impact of AI on future careers. Furthermore, the panel emphasized the importance of helping families navigate a rapidly changing technological landscape and encouraging open conversation between students and parents about responsible AI use.\n\nThe evening also featured an interactive Kahoot at the beginning and an audience Q&A session, so parents could directly hear from the panelists and engage with topics. Together, these activities made the event accessible to parents with all types of AI familiarity.\n\nAs AI continues to shape education and future careers, events like these provide valuable opportunities for our MVHS community to stay informed and connected. Through this event, the MVHS Tech Internship continues to support technology education and foster meaningful conversations with parents, students, and educators. A big thank you to our guest speakers, students, and all the parents that attended that made this night possible!"
+  },
+  {
+    "id": 11,
+    "title": "AI Philosophy Workshop: Building LASD’s AI Guidelines",
+    "excerpt": "Tech interns worked with Los Altos School District to help shape guiding principles for responsible AI use, especially for students under 13.",
+    "author": "Caroline Yu",
+    "date": "September 2025",
+    "read_time": "3 min read",
+    "categories": [
+      "Events"
+    ],
+    "tags": [
+      "AI",
+      "Workshops",
+      "AI Ethics",
+      "LASD"
+    ],
+    "featured": false,
+    "content": "In September 2025, members of the MVHS Principal's Tech Internship collaborated with the Los Altos School District (LASD) to support the development of its AI philosophy. Through a series of collaborative discussions, the project aimed to bring together students, parents, educators, and administrators to establish guiding principles for responsible AI use in education, particularly for students under the age of 13.\n\nDuring the first session, participants engaged in an interactive card game centered around AI. In small groups, participants discussed hypothetical scenarios involving AI in educational settings, including automated grading, school surveillance, and the limitations of AI tools in accommodating students with learning disabilities.\n\nThese scenarios sparked meaningful conversations surrounding student privacy, data security, algorithmic bias, accessibility, and the importance of human oversight. Participants also explored the need for adequate teacher training and the potential consequences of relying too heavily on AI in classrooms.\n\nOne particularly interesting observation was how closely students' perspectives aligned with those of educators, despite their different ages and experiences. Students demonstrated a strong awareness of the ethical challenges surrounding AI and contributed thoughtful questions and potential solutions.\n\nIn subsequent discussions, participants brainstormed and prioritized the values they believed should guide AI use within LASD. Through collaborative activities involving sticky notes, participants organized their ideas into broader categories and identified essential considerations for the district's AI philosophy.\n\nOur Tech Interns helped facilitate these conversations by asking clarifying questions, encouraging participation, and helping groups organize and expand upon their ideas. Rather than directing the discussion, our interns worked to ensure that participants could develop their own perspectives and build upon one another's contributions.\n\nThis collaboration highlighted the value of including students in conversations about the technologies that directly impact their education. By bringing together individuals with different experiences and perspectives, the project encouraged a more comprehensive approach to responsible AI use.\n\nThrough initiatives like the LASD AI Philosophy Project, our Tech Internship hopes to continue supporting collaboration across school communities and ensuring that student voices are represented in discussions shaping the future of education."
+  },
+  {
     "id": 9,
     "title": "Platform Evaluation: Testing Knowt and Bringing Student Feedback to Edtech",
     "excerpt": "We gave interns free and premium access to Knowt, ran user diaries and focus groups, and presented our findings directly to the company's CEO.",

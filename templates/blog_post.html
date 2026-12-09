@@ -20,14 +20,24 @@
   <section class="section post-section">
     <div class="shell">
 
+      {% if post.video %}
+      <div class="event-video" aria-label="Event recap video" style="margin-bottom:32px">
+        <video controls playsinline preload="none"
+               {% if post.video_poster %}poster="{{ url_for('static', filename=post.video_poster) }}"{% endif %}>
+          <source src="{{ url_for('static', filename=post.video) }}" type="video/mp4">
+          <a href="{{ url_for('static', filename=post.video) }}">Open the recap video</a>
+        </video>
+      </div>
+      {% else %}
       <figure class="post-hero-figure{% if post.image_fit == 'contain' %} fit-contain{% endif %}">
         {% if post.image %}
           <img src="{{ url_for('static', filename='images/' ~ post.image) }}"
                alt="{{ post.image_alt|default(post.title) }}">
         {% else %}
-          <div class="photo-slot"><span>Photo</span></div>
+          <div class="post-art post-art--{{ ((post.title.split()|length) + (post.title.split()[0]|length)) % 3 }}" aria-hidden="true"></div>
         {% endif %}
       </figure>
+      {% endif %}
 
       <div class="prose">
         {# Posts are either plain paragraphs split by blank lines, or (like
@@ -72,7 +82,7 @@
               <img src="{{ url_for('static', filename='images/' ~ p.image) }}"
                    alt="{{ p.image_alt|default(p.title) }}" loading="lazy">
             {% else %}
-              <div class="photo-slot"><span>Photo</span></div>
+              <div class="post-art post-art--{{ ((p.title.split()|length) + (p.title.split()[0]|length)) % 3 }}" aria-hidden="true"></div>
             {% endif %}
           </div>
           <div class="post">

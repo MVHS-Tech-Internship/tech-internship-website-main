@@ -41,7 +41,7 @@
               <img src="{{ url_for('static', filename='images/' ~ p.image) }}"
                    alt="{{ p.image_alt|default(p.title) }}" loading="lazy">
             {% else %}
-              <div class="photo-slot"><span>Photo</span></div>
+              <div class="post-art post-art--{{ ((p.title.split()|length) + (p.title.split()[0]|length)) % 3 }}" aria-hidden="true"></div>
             {% endif %}
           </div>
           <div class="post">
@@ -70,7 +70,7 @@
               <img src="{{ url_for('static', filename='images/' ~ p.image) }}"
                    alt="{{ p.image_alt|default(p.title) }}" loading="lazy">
             {% else %}
-              <div class="photo-slot"><span>Photo</span></div>
+              <div class="post-art post-art--{{ ((p.title.split()|length) + (p.title.split()[0]|length)) % 3 }}" aria-hidden="true"></div>
             {% endif %}
           </div>
           <div class="post">

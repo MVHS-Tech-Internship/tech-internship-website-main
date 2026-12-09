@@ -686,7 +686,6 @@ body.hero-ready .scroll-hint{opacity:1}
   max-height:460px;
 }
 .post-hero-figure img{width:100%;height:100%;object-fit:cover;display:block}
-.post-hero-figure .photo-slot{height:100%}
 
 /* the reading column: measure capped for comfortable line length */
 .prose{max-width:68ch;margin-inline:auto}
@@ -724,6 +723,54 @@ body.hero-ready .scroll-hint{opacity:1}
   transition:transform .9s var(--ease-out)}
 .post-card:hover .post-figure img{transform:scale(1.04)}
 /* an explicit, obviously-empty slot: drop a real photo in, do not fake one */
+/* Abstract covers use the site's gold, charcoal, and warm neutrals. */
+.post-art{
+  position:relative;
+  width:100%;height:100%;
+  overflow:hidden;
+}
+.post-art::before,.post-art::after{
+  content:"";
+  position:absolute;
+}
+.post-art--0{background:#eae5d8}
+.post-art--0::before{
+  width:45%;aspect-ratio:1;
+  top:15%;left:15%;border-radius:50%;
+  background:#c6a55a;
+}
+.post-art--0::after{
+  width:48%;aspect-ratio:1;
+  top:28%;left:40%;border-radius:50%;
+  border:1px solid #64685b;
+}
+.post-art--1{background:#353c34}
+.post-art--1::before{
+  width:66%;height:55%;
+  bottom:-15%;right:9%;
+  transform:rotate(-19deg);
+  background:#b99c55;
+}
+.post-art--1::after{
+  width:63%;height:56%;
+  top:-7%;left:14%;
+  transform:rotate(-19deg);
+  border:1px solid #a1a38d;
+}
+.post-art--2{background:#d9ddd2}
+.post-art--2::before{
+  width:70%;height:60%;
+  bottom:-16%;left:-8%;
+  border-radius:60% 60% 0 0;
+  transform:rotate(12deg);
+  background:#687267;
+}
+.post-art--2::after{
+  width:27%;aspect-ratio:1;
+  top:16%;right:13%;border-radius:50%;
+  background:#caab63;
+}
+
 .photo-slot{
   width:100%;height:100%;display:grid;place-items:center;
   background:
