@@ -177,7 +177,7 @@ EBOARD = [
 # 2026-27 interns not on the e-board, by last name.
 INTERNS = [{"name": n} for n in [
     "Raya Aghazadeh", "Mihika Bobbarjung", "Manuel Diuk",
-    "Emma Fei", "Ilan Gerber", "Rishi Jindal", "Colby Liu", "Caroline Yu",
+    "Emma Fei", "Ilan Gerber", "Rishi Jindal", "Colby Liu", "Lucas Nam", "Caroline Yu",
     "Nathalie Zhang",
 ]]
 
